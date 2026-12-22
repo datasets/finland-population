@@ -14,11 +14,11 @@ In 1868, after the harvest failed, 138,000 people died in Finland: one in 13 of 
 
 ## Caveats
 
-- **Finland's borders and coverage changed.** The Vyborg province added 185,000 people at the end of 1811, and [Orthodox Christians](https://fennia.journal.fi/article/download/3771/3562), first counted in 1830, another 25,000. There is no drop after Finland lost land to the Soviet Union in 1940 and 1944, because the roughly 420,000 people from there moved to the rest of the country.
+- **Finland's borders and coverage changed.** The Vyborg province added 185,000 people at the end of 1811, and [Orthodox Christians](https://fennia.journal.fi/article/download/3771/3562), first counted in 1830, another 25,000. There is no large drop after Finland lost land to the Soviet Union in 1940 and 1944, because the roughly 420,000 people from there moved to the rest of the country.
 - **War deaths are included.** The [cause-of-death report for 1940](https://otos.stat.fi/bitstreams/40f44b39-ae4a-41fd-b50d-082fdd6f9abb/download) (in Finnish) puts 19,000 of that year's deaths down to the war. For 1918, the year of the civil war, statisticians at the time thought the total was about a thousand too low.
-- **Births minus deaths does not equal the change in population before 1945**, when migration figures begin. Corrections leave smaller gaps later, mostly in the 1970s.
+- **Births minus deaths does not equal the change in population before 1945**, when migration figures begin. After that, births minus deaths plus net migration comes close, and corrections leave the gaps: the largest is 12,000, in 1971.
 - **Infant mortality divides a year's infant deaths by the same year's births.** Births fell by a quarter in 1868, which pushes that year's rate up.
-- Births and deaths for 1749 and 1750 are rounded to the nearest hundred.
+- Births, deaths and marriages for 1749 and 1750 look rounded to the nearest hundred, as does the 1749 population.
 
 ## Source and licence
 

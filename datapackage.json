@@ -119,7 +119,7 @@
           {
             "name": "marriages",
             "type": "integer",
-            "description": "Marriages during the year. To 1989, of women living in Finland; from 1990, where either spouse lived in Finland. Includes same-sex marriages from 2017."
+            "description": "Marriages during the year. From 1980 to 1989, of women living in Finland; from 1990, where either spouse lived in Finland. Includes same-sex marriages from 2017."
           },
           {
             "name": "divorces",
