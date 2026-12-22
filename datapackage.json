@@ -1,0 +1,734 @@
+{
+  "name": "finland-population",
+  "title": "Finland Population, Births and Deaths since 1749",
+  "description": "One in 13 people in Finland died in the famine year of 1868, and nearly four babies died for every ten born. Population, births, deaths, marriages and divorces for every year since 1749, with infant mortality since 1751 and migration since 1945.",
+  "keywords": [
+    "finland population",
+    "population of finland by year",
+    "finland births and deaths",
+    "finland birth rate",
+    "finland infant mortality",
+    "finnish famine 1868",
+    "finland death rate",
+    "finland historical population",
+    "finland net migration",
+    "finland marriages and divorces"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0: credit Statistics Finland",
+      "path": "https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistics Finland, Vital statistics and population (StatFin table 12at, PxWeb API)",
+      "path": "https://pxdata.stat.fi/PXWeb/api/v1/en/StatFin/kuol/12at.px"
+    },
+    {
+      "title": "Statistics Finland, Infant mortality (StatFin table 12aq, PxWeb API)",
+      "path": "https://pxdata.stat.fi/PXWeb/api/v1/en/StatFin/kuol/12aq.px"
+    },
+    {
+      "title": "Statistics Finland, Live births by sex (StatFin table 12dj, PxWeb API)",
+      "path": "https://pxdata.stat.fi/PXWeb/api/v1/en/StatFin/synt/12dj.px"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "resources": {
+        "population": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "births-infant-deaths-by-sex": {
+          "key": [
+            "year",
+            "sex"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "population",
+      "path": "data/population.csv",
+      "title": "Finland's population, births, deaths, migration, marriages and infant mortality every year since 1749",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People living in Finland at the end of the year (31 December)."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Live births during the year."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths during the year, including war deaths."
+          },
+          {
+            "name": "natural_increase",
+            "type": "integer",
+            "description": "Births minus deaths; negative when more people died than were born."
+          },
+          {
+            "name": "immigration",
+            "type": "integer",
+            "description": "People who moved to Finland during the year (from 1945)."
+          },
+          {
+            "name": "emigration",
+            "type": "integer",
+            "description": "People who moved out of Finland during the year (from 1945)."
+          },
+          {
+            "name": "net_migration",
+            "type": "integer",
+            "description": "Immigration minus emigration (from 1945)."
+          },
+          {
+            "name": "population_change",
+            "type": "integer",
+            "description": "Change in population since the end of the previous year (from 1750). Not always equal to natural increase plus net migration, because of corrections and changes in who was counted."
+          },
+          {
+            "name": "marriages",
+            "type": "integer",
+            "description": "Marriages during the year. To 1989, of women living in Finland; from 1990, where either spouse lived in Finland. Includes same-sex marriages from 2017."
+          },
+          {
+            "name": "divorces",
+            "type": "integer",
+            "description": "Divorces during the year (from 1878), counted the same way as marriages."
+          },
+          {
+            "name": "birth_rate",
+            "type": "number",
+            "description": "Live births per 1,000 people, using the average of the start- and end-of-year population (1749: end of year; 1811: start of year). Calculated by DataHub."
+          },
+          {
+            "name": "death_rate",
+            "type": "number",
+            "description": "Deaths per 1,000 people, using the average of the start- and end-of-year population (1749: end of year; 1811: start of year). Calculated by DataHub."
+          },
+          {
+            "name": "infant_deaths",
+            "type": "integer",
+            "description": "Children who died before their first birthday during the year (from 1866)."
+          },
+          {
+            "name": "infant_mortality_rate",
+            "type": "number",
+            "description": "Infant deaths per 1,000 live births in the same year (from 1751)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "births-infant-deaths-by-sex",
+      "path": "data/births-infant-deaths-by-sex.csv",
+      "title": "Births since 1751 and infant deaths since 1866 in Finland, boys and girls",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "sex"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "Boys or Girls."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Live births during the year."
+          },
+          {
+            "name": "infant_deaths",
+            "type": "integer",
+            "description": "Children who died before their first birthday during the year (from 1866)."
+          },
+          {
+            "name": "infant_mortality_rate",
+            "type": "number",
+            "description": "Infant deaths per 1,000 live births of that sex in the same year (from 1866)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "births-deaths",
+      "title": "In the famine year of 1868, 138,000 people died in Finland and 44,000 were born",
+      "description": "Births and deaths in Finland each year. Deaths have outnumbered births every year since 2016; before that it took war, famine or epidemic.",
+      "resources": [
+        "population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "fold": [
+                  "births",
+                  "deaths"
+                ],
+                "as": [
+                  "measure",
+                  "n"
+                ]
+              },
+              {
+                "calculate": "datum.measure == 'births' ? 'Births' : 'Deaths'",
+                "as": "series"
+              },
+              {
+                "filter": "isValid(datum.n) && datum.n !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.n) / 1000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1749,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Thousand people a year"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    150
+                  ]
+                }
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Births",
+                    "Deaths"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "series",
+                  "title": "Series"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Thousand people",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1868"
+              },
+              {
+                "calculate": "toNumber(datum.deaths) / 1000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "dy": 2,
+              "fontSize": 12,
+              "color": "#6b7280",
+              "text": "1868: 138,000 deaths"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1749,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1808"
+              },
+              {
+                "calculate": "toNumber(datum.deaths) / 1000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": -6,
+              "dy": -10,
+              "fontSize": 12,
+              "color": "#6b7280",
+              "text": "1808: war with Russia"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1749,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1918"
+              },
+              {
+                "calculate": "toNumber(datum.deaths) / 1000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 2,
+              "dy": -10,
+              "fontSize": 12,
+              "color": "#6b7280",
+              "text": "1918: civil war"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1749,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1947"
+              },
+              {
+                "calculate": "toNumber(datum.births) / 1000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": 0,
+              "dy": -12,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1947: 108,000 births"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1749,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "toNumber(datum.deaths) / 1000",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 0,
+              "dy": -26,
+              "fontSize": 12,
+              "color": "#6b7280",
+              "text": "2016: deaths pass births"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1749,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "infant-mortality",
+      "title": "Infant deaths in Finland fell from 392 per 1,000 births in 1868 to 2 per 1,000 in 2025",
+      "description": "Children who died before their first birthday, per 1,000 live births the same year.",
+      "resources": [
+        "population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "isValid(datum.infant_mortality_rate) && datum.infant_mortality_rate !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.infant_mortality_rate)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1749,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Infant deaths per 1,000 live births"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    400
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Infant deaths per 1,000 births",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1868"
+              },
+              {
+                "calculate": "toNumber(datum.infant_mortality_rate)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "dy": 4,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1868: 392"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1749,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 1808"
+              },
+              {
+                "calculate": "toNumber(datum.infant_mortality_rate)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -8,
+              "dy": 4,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1808: 360"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1749,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+                "as": "yr"
+              },
+              {
+                "filter": "datum.yr == 2025"
+              },
+              {
+                "calculate": "toNumber(datum.infant_mortality_rate)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 0,
+              "dy": -10,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "2025: 1.8"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1749,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
