@@ -359,9 +359,9 @@
             ],
             "mark": {
               "type": "text",
-              "align": "right",
-              "dx": 2,
-              "dy": -20,
+              "align": "center",
+              "dx": 4,
+              "dy": -30,
               "fontSize": 12,
               "color": "#6b7280",
               "text": [
