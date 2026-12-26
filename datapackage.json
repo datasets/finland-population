@@ -360,8 +360,8 @@
             "mark": {
               "type": "text",
               "align": "center",
-              "dx": 4,
-              "dy": -30,
+              "dx": 0,
+              "dy": -26,
               "fontSize": 12,
               "color": "#6b7280",
               "text": [
@@ -407,8 +407,8 @@
             "mark": {
               "type": "text",
               "align": "center",
-              "dx": 0,
-              "dy": -12,
+              "dx": 14,
+              "dy": -30,
               "fontSize": 12,
               "color": "#111827",
               "text": "1947: 108,000 births"
