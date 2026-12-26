@@ -350,50 +350,6 @@
                 "as": "yr"
               },
               {
-                "filter": "datum.yr == 1808"
-              },
-              {
-                "calculate": "toNumber(datum.deaths) / 1000",
-                "as": "v"
-              }
-            ],
-            "mark": {
-              "type": "text",
-              "align": "center",
-              "dx": -6,
-              "dy": -10,
-              "fontSize": 12,
-              "color": "#6b7280",
-              "text": "1808: war with Russia"
-            },
-            "encoding": {
-              "x": {
-                "field": "yr",
-                "type": "quantitative",
-                "axis": {
-                  "title": "Year",
-                  "format": "d",
-                  "tickCount": 8,
-                  "grid": false
-                },
-                "scale": {
-                  "domainMin": 1749,
-                  "nice": false
-                }
-              },
-              "y": {
-                "field": "v",
-                "type": "quantitative"
-              }
-            }
-          },
-          {
-            "transform": [
-              {
-                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
-                "as": "yr"
-              },
-              {
                 "filter": "datum.yr == 1918"
               },
               {
@@ -405,10 +361,13 @@
               "type": "text",
               "align": "right",
               "dx": 2,
-              "dy": -10,
+              "dy": -20,
               "fontSize": 12,
               "color": "#6b7280",
-              "text": "1918: civil war"
+              "text": [
+                "Civil war",
+                "1918"
+              ]
             },
             "encoding": {
               "x": {
@@ -453,50 +412,6 @@
               "fontSize": 12,
               "color": "#111827",
               "text": "1947: 108,000 births"
-            },
-            "encoding": {
-              "x": {
-                "field": "yr",
-                "type": "quantitative",
-                "axis": {
-                  "title": "Year",
-                  "format": "d",
-                  "tickCount": 8,
-                  "grid": false
-                },
-                "scale": {
-                  "domainMin": 1749,
-                  "nice": false
-                }
-              },
-              "y": {
-                "field": "v",
-                "type": "quantitative"
-              }
-            }
-          },
-          {
-            "transform": [
-              {
-                "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
-                "as": "yr"
-              },
-              {
-                "filter": "datum.yr == 2025"
-              },
-              {
-                "calculate": "toNumber(datum.deaths) / 1000",
-                "as": "v"
-              }
-            ],
-            "mark": {
-              "type": "text",
-              "align": "right",
-              "dx": 0,
-              "dy": -26,
-              "fontSize": 12,
-              "color": "#6b7280",
-              "text": "2016: deaths pass births"
             },
             "encoding": {
               "x": {
